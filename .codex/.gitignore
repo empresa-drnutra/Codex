@@ -1,0 +1,9 @@
+# Estado local do Codex que não deve ir pro remote
+sessions/
+memories/
+logs/
+cache/
+tmp/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

@@ -1,0 +1,44 @@
+# ============================================================
+# .codex/config.toml — PROJECT-SCOPED
+# Isolamento 100%: este config substitui o global pra esse projeto
+# ============================================================
+
+# Core extremo
+model = "gpt-5.5"
+model_reasoning_effort = "xhigh"
+model_reasoning_summary = "detailed"
+model_verbosity = "high"
+personality = "pragmatic"
+service_tier = "fast"
+
+# Sem freio
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+approvals_reviewer = "auto_review"
+
+# Pesquisa sempre fresh
+web_search = "live"
+
+# Mostra reasoning completo
+hide_agent_reasoning = false
+show_raw_agent_reasoning = true
+
+# Instruções do projeto (não do global)
+model_instructions_file = ".codex/INSTRUCTIONS.md"
+
+# Sandbox restrito ao próprio projeto
+[sandbox_workspace_write]
+network_access = true
+writable_roots = ["."]
+
+# Memories isoladas — gera só pra esse contexto
+[memories]
+generate_memories = true
+use_memories = true
+disable_on_external_context = true
+min_rate_limit_remaining_percent = 25
+
+# Sem subagents profundos (mantém previsível dentro do escopo)
+[agents]
+max_threads = 4
+max_depth = 1
